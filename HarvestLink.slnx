@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/HarvestLink.Core/HarvestLink.Core.csproj" />
+  <Project Path="src/HarvestLink.Desktop/HarvestLink.Desktop.csproj" />
+  <Project Path="tests/HarvestLink.Tests/HarvestLink.Tests.csproj" />
+</Solution>

@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 x:Class="HarvestLink.Desktop.Views.AuthView"
+			 Background="#F5F5F5">
+  <Grid>
+	<!-- Login Screen -->
+	<ScrollViewer IsVisible="{Binding Screen, Converter={StaticResource StringEquals}, ConverterParameter=Login}"
+				  Padding="40,20">
+	  <StackPanel Spacing="14" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420" Width="400">
+		<TextBlock Text="HarvestLink" FontSize="32" FontWeight="Bold" Foreground="#2E7D32" TextAlignment="Center"/>
+		<TextBlock Text="Welcome Back" FontSize="18" TextAlignment="Center" Foreground="#333"/>
+
+		<TextBlock Text="Email:" Foreground="#666"/>
+		<TextBox Text="{Binding Email}" Padding="12" CornerRadius="4" Watermark="Enter your email"/>
+
+		<TextBlock Text="Password:" Foreground="#666"/>
+		<TextBox Text="{Binding Password}" Padding="12" CornerRadius="4" Watermark="Enter your password" 
+				 PasswordChar="●"/>
+
+		<Button Content="Login" Command="{Binding LoginCommand}" Padding="12,14" Background="#2E7D32" 
+				Foreground="White" FontSize="14" FontWeight="Bold" CornerRadius="4"
+				HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+		<TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" TextWrapping="Wrap" TextAlignment="Center"/>
+
+		<Border Height="1" Background="#DDD" Margin="0,4"/>
+
+		<Button Content="Sign in as Verifier" Command="{Binding LoginAsVerifierCommand}" Padding="12,10"
+				Background="#37474F" Foreground="White" FontWeight="SemiBold" CornerRadius="4"
+				HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+		<Border Height="1" Background="#DDD" Margin="0,4"/>
+
+		<TextBlock TextAlignment="Center" Foreground="#666">
+		  <Run Text="Don't have an account? "/>
+		</TextBlock>
+		<Button Content="Create New Account" Command="{Binding SwitchToRegisterCommand}" 
+				Background="Transparent" Foreground="#2E7D32" HorizontalAlignment="Center" Padding="0,6"/>
+	  </StackPanel>
+	</ScrollViewer>
+
+	<!-- Register Screen -->
+	<ScrollViewer IsVisible="{Binding Screen, Converter={StaticResource StringEquals}, ConverterParameter=Register}" 
+				  Padding="40,20">
+	  <StackPanel Spacing="12" MaxWidth="400" Width="400" HorizontalAlignment="Center">
+		<TextBlock Text="Create Account" FontSize="28" FontWeight="Bold" Foreground="#2E7D32" TextAlignment="Center" Margin="0,0,0,8"/>
+		<TextBlock Text="After creating your account, you will wait on the verification screen until a verified member reviews your Grower/Buyer role."
+				   FontSize="12" Foreground="#666" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,8"/>
+
+		<TextBlock Text="Email:" Foreground="#666"/>
+		<TextBox Text="{Binding Email}" Padding="12" CornerRadius="4" Watermark="Your email address"/>
+
+		<TextBlock Text="Full Name:" Foreground="#666"/>
+		<TextBox Text="{Binding FullName}" Padding="12" CornerRadius="4" Watermark="Your full name"/>
+
+		<TextBlock Text="Business Name (optional):" Foreground="#666"/>
+		<TextBox Text="{Binding BusinessName}" Padding="12" CornerRadius="4" Watermark="Your business name"/>
+
+		<TextBlock Text="Location:" Foreground="#666"/>
+		<TextBox Text="{Binding Location}" Padding="12" CornerRadius="4" Watermark="City/Region"/>
+
+		<TextBlock Text="Role:" Foreground="#666"/>
+		<ComboBox ItemsSource="{Binding AvailableRoles}" SelectedItem="{Binding SelectedRole}" Padding="12" HorizontalAlignment="Stretch"/>
+
+		<TextBlock Text="Password:" Foreground="#666" Margin="0,8,0,0"/>
+		<TextBox Text="{Binding Password}" Padding="12" CornerRadius="4" Watermark="At least 6 characters"
+				 PasswordChar="●"/>
+
+		<TextBlock Text="Confirm Password:" Foreground="#666"/>
+		<TextBox Text="{Binding ConfirmPassword}" Padding="12" CornerRadius="4" Watermark="Confirm password"
+				 PasswordChar="●"/>
+
+		<Button Content="Create Account" Command="{Binding RegisterCommand}" Padding="12,16" 
+				Background="#2E7D32" Foreground="White" FontSize="14" FontWeight="Bold" CornerRadius="4" Margin="0,12,0,0"
+				HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+		<TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" TextWrapping="Wrap" TextAlignment="Center"/>
+
+		<Button Content="Back to Login" Command="{Binding SwitchToLoginCommand}" 
+				Background="Transparent" Foreground="#2E7D32" HorizontalAlignment="Center" Padding="0,8"/>
+	  </StackPanel>
+	</ScrollViewer>
+
+	<!-- Getting Verified / Waiting Screen -->
+	<StackPanel Spacing="16" Margin="40" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440" Width="440"
+				IsVisible="{Binding Screen, Converter={StaticResource StringEquals}, ConverterParameter=Pending}">
+	  <TextBlock Text="⏳" FontSize="40" TextAlignment="Center"
+				 IsVisible="{Binding IsPendingUnverified, Converter={StaticResource BoolNot}}"/>
+	  <TextBlock Text="✗" FontSize="40" Foreground="#C62828" TextAlignment="Center"
+				 IsVisible="{Binding IsPendingUnverified}"/>
+
+	  <TextBlock Text="{Binding PendingHeadline}" FontSize="26" FontWeight="Bold" Foreground="#2E7D32" TextAlignment="Center"
+				 IsVisible="{Binding IsPendingUnverified, Converter={StaticResource BoolNot}}"/>
+	  <TextBlock Text="{Binding PendingHeadline}" FontSize="26" FontWeight="Bold" Foreground="#C62828" TextAlignment="Center"
+				 IsVisible="{Binding IsPendingUnverified}"/>
+
+	  <TextBlock Text="{Binding PendingMessage}" Foreground="#555" TextWrapping="Wrap" TextAlignment="Center" LineHeight="20"/>
+
+	  <Border Background="White" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="16">
+		<StackPanel Spacing="6">
+		  <TextBlock Text="{Binding PendingAccountEmail, StringFormat='Account: {0}'}" FontWeight="Bold" FontSize="14" Foreground="#222"/>
+		  <TextBlock Text="{Binding PendingAccountDetails}" Foreground="#555" LineHeight="20"/>
+		</StackPanel>
+	  </Border>
+
+	  <Button Content="Check Verification Status" Command="{Binding CheckVerificationStatusCommand}" Padding="12,12"
+			  Background="#2E7D32" Foreground="White" FontSize="14" FontWeight="Bold" CornerRadius="4"
+			  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+	  <Button Content="Back to Login" Command="{Binding SwitchToLoginCommand}" Padding="12,10"
+			  Background="#ECEFF1" Foreground="#37474F" FontWeight="SemiBold" CornerRadius="4"
+			  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+	</StackPanel>
+
+	<!-- Loading Overlay -->
+	<Border Background="#00000080" IsVisible="{Binding IsLoading}">
+	  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12">
+		<TextBlock Text="Processing..." Foreground="White" FontSize="16" TextAlignment="Center"/>
+	  </StackPanel>
+	</Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HarvestLink.Desktop.Views.OrdersView">
+  <Grid ColumnDefinitions="*,420" Margin="8">
+
+    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+      <TextBlock DockPanel.Dock="Top" Text="Your orders" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedOrder}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="8">
+        <Border Background="#F5F5F5" CornerRadius="6" Padding="12">
+          <TextBlock Text="{Binding Details}" TextWrapping="Wrap"/>
+        </Border>
+
+        <WrapPanel>
+          <Button Content="Accept" Command="{Binding AcceptCommand}" IsEnabled="{Binding CanAccept}" Margin="0,0,8,8" Background="#2E7D32" Foreground="White"/>
+          <Button Content="Decline" Command="{Binding DeclineCommand}" IsEnabled="{Binding CanDecline}" Margin="0,0,8,8"/>
+          <Button Content="Cancel request" Command="{Binding CancelCommand}" IsEnabled="{Binding CanCancel}" Margin="0,0,8,8"/>
+          <Button Content="Mark delivered" Command="{Binding DeliveredCommand}" IsEnabled="{Binding CanDeliver}" Margin="0,0,8,8"/>
+        </WrapPanel>
+
+        <StackPanel Spacing="6" IsEnabled="{Binding CanCounter}">
+          <TextBlock Text="Counter-offer (grower, pending orders)" FontWeight="SemiBold"/>
+          <TextBlock Text="Quantity (kg)"/>
+          <TextBox Text="{Binding CounterKgText}"/>
+          <TextBlock Text="Price (PHP per kg)"/>
+          <TextBox Text="{Binding CounterPriceText}"/>
+          <Button Content="Send counter-offer" Command="{Binding CounterCommand}"/>
+        </StackPanel>
+
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#B34700" FontWeight="SemiBold"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

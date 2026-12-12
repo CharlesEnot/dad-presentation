@@ -1,0 +1,16 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:HarvestLink.Desktop"
+             x:Class="HarvestLink.Desktop.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <local:StringEqualsConverter x:Key="StringEquals"/>
+    <local:BoolNotConverter x:Key="BoolNot"/>
+    <local:BoolToColorConverter x:Key="BoolToColor"/>
+    <local:BoolToTextColorConverter x:Key="BoolToTextColor"/>
+    <local:BoolToTimeColorConverter x:Key="BoolToTimeColor"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+</Application>

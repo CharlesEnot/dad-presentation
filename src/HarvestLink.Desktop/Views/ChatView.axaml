@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 x:Class="HarvestLink.Desktop.Views.ChatView"
+			 Background="White">
+  <Grid ColumnDefinitions="280,*" Margin="10">
+	<!-- Contacts List -->
+	<Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="0,0,1,0">
+	  <StackPanel Spacing="8" Margin="10">
+		<TextBlock Text="💬 Contacts" FontSize="16" FontWeight="Bold" Foreground="#2E7D32"/>
+
+		<ListBox ItemsSource="{Binding ChatPartners}" SelectedItem="{Binding SelectedPartner}" 
+				 Background="Transparent" BorderThickness="0">
+		  <ListBox.ItemTemplate>
+			<DataTemplate>
+			  <StackPanel Margin="8" Spacing="2">
+				<TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" Foreground="#333"/>
+				<TextBlock Text="{Binding Role}" FontSize="10" Foreground="#999"/>
+				<TextBlock Text="{Binding Location}" FontSize="9" Foreground="#BBB"/>
+			  </StackPanel>
+			</DataTemplate>
+		  </ListBox.ItemTemplate>
+		</ListBox>
+
+		<Border Height="1" Background="#DDD" Margin="0,8"/>
+
+		<TextBlock Text="{Binding StatusMessage}" FontSize="11" Foreground="#666" TextWrapping="Wrap"/>
+	  </StackPanel>
+	</Border>
+
+	<!-- Chat Area -->
+	<DockPanel Grid.Column="1" Margin="10">
+	  <!-- Header -->
+	  <Border DockPanel.Dock="Top" Background="#E8F3E8" Padding="12" CornerRadius="4" Margin="0,0,0,10">
+		<Grid ColumnDefinitions="*,Auto">
+		  <StackPanel Grid.Column="0" Spacing="4">
+			<TextBlock Text="{Binding SelectedPartner.DisplayName, FallbackValue='Select a contact'}" 
+					   FontSize="14" FontWeight="Bold" Foreground="#2E7D32"/>
+			<TextBlock Text="{Binding SelectedPartner.Role, FallbackValue=''}" FontSize="11" Foreground="#666"/>
+		  </StackPanel>
+		</Grid>
+	  </Border>
+
+	  <!-- Message Input (docked before fill child so it stays compact at the bottom) -->
+	  <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+		<TextBox Grid.Column="0" Text="{Binding MessageText}" Padding="8,5" CornerRadius="4"
+				 Watermark="Type your message..." Height="34" MinHeight="34" MaxHeight="34"
+				 VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+		<Button Grid.Column="1" Content="Send" Command="{Binding SendMessageCommand}" Padding="18,6"
+				Height="34" Background="#2E7D32" Foreground="White" FontWeight="Bold" CornerRadius="4"
+				VerticalAlignment="Center"/>
+	  </Grid>
+
+	  <!-- Messages Display (fills remaining space) -->
+	  <Border Background="#FAFAFA" CornerRadius="4" Padding="10">
+		<ScrollViewer>
+		  <ItemsControl ItemsSource="{Binding Messages}">
+			<ItemsControl.ItemTemplate>
+			  <DataTemplate>
+				<Border Margin="0,4" Padding="10,8" CornerRadius="6"
+						Background="{Binding IsFromCurrentUser, Converter={StaticResource BoolToColor}}"
+						HorizontalAlignment="Stretch">
+				  <StackPanel>
+					<Grid ColumnDefinitions="*,Auto">
+					  <StackPanel Grid.Column="0">
+						<TextBlock Text="{Binding SenderName}" FontSize="11" FontWeight="Bold" 
+								   Foreground="{Binding IsFromCurrentUser, Converter={StaticResource BoolToTextColor}}"/>
+						<TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="0,4,0,2"
+								   Foreground="{Binding IsFromCurrentUser, Converter={StaticResource BoolToTextColor}}"
+								   FontSize="13"/>
+					  </StackPanel>
+					  <TextBlock Grid.Column="1" Text="{Binding CreatedAt, StringFormat={}{0:HH:mm}}" FontSize="10" 
+								 Foreground="{Binding IsFromCurrentUser, Converter={StaticResource BoolToTimeColor}}"
+								 Margin="8,0,0,0"/>
+					</Grid>
+				  </StackPanel>
+				</Border>
+			  </DataTemplate>
+			</ItemsControl.ItemTemplate>
+		  </ItemsControl>
+		</ScrollViewer>
+	  </Border>
+	</DockPanel>
+  </Grid>
+</UserControl>

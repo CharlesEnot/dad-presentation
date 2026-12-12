@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HarvestLink.Desktop.Views.ListingsView">
+  <Grid ColumnDefinitions="360,*" Margin="8">
+
+    <ScrollViewer Grid.Column="0" Margin="0,0,12,0">
+      <StackPanel Spacing="8">
+
+        <!-- WORKFLOW 1: grower posts a listing -->
+        <StackPanel Spacing="8" IsVisible="{Binding IsGrower}">
+          <TextBlock Text="Post a harvest listing" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Quantity (kg)"/>
+          <TextBox Text="{Binding QuantityText}" Watermark="e.g. 200"/>
+          <TextBlock Text="Quality grade"/>
+          <ComboBox ItemsSource="{Binding Grades}" SelectedItem="{Binding SelectedGrade}" HorizontalAlignment="Stretch"/>
+          <TextBlock Text="Expected harvest date"/>
+          <CalendarDatePicker SelectedDate="{Binding HarvestDate}"/>
+          <TextBlock Text="Asking price (PHP per kg)"/>
+          <TextBox Text="{Binding PriceText}" Watermark="e.g. 45"/>
+          <Button Content="Save listing" Command="{Binding CreateListingCommand}" HorizontalAlignment="Stretch" Background="#2E7D32" Foreground="White"/>
+          <Button Content="Close selected listing" Command="{Binding CloseListingCommand}" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <!-- Buyer: filter and order from the listing (starts WORKFLOW 2) -->
+        <StackPanel Spacing="8" IsVisible="{Binding IsBuyer}">
+          <TextBlock Text="Find tomatoes" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Minimum quantity (kg)"/>
+          <TextBox Text="{Binding MinKgText}" Watermark="optional"/>
+          <TextBlock Text="Grade"/>
+          <ComboBox ItemsSource="{Binding GradeFilters}" SelectedItem="{Binding GradeFilter}" HorizontalAlignment="Stretch"/>
+          <Button Content="Search" Command="{Binding RefreshCommand}" HorizontalAlignment="Stretch"/>
+
+          <Separator Margin="0,8"/>
+          <TextBlock Text="Order from the selected listing" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Quantity wanted (kg)"/>
+          <TextBox Text="{Binding OrderKgText}"/>
+          <TextBlock Text="Proposed price (PHP per kg)"/>
+          <TextBox Text="{Binding OrderPriceText}"/>
+          <TextBlock Text="Delivery date"/>
+          <CalendarDatePicker SelectedDate="{Binding DeliveryDate}"/>
+          <TextBlock Text="Payment terms"/>
+          <ComboBox ItemsSource="{Binding PaymentTerms}" SelectedItem="{Binding SelectedPaymentTerms}" HorizontalAlignment="Stretch"/>
+          <TextBlock Text="Quality notes (optional)"/>
+          <TextBox Text="{Binding NotesText}" AcceptsReturn="True" Height="60"/>
+          <Button Content="Send order request" Command="{Binding PlaceOrderCommand}" HorizontalAlignment="Stretch" Background="#2E7D32" Foreground="White"/>
+        </StackPanel>
+
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#B34700" FontWeight="SemiBold"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <DockPanel Grid.Column="1">
+      <TextBlock DockPanel.Dock="Top" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"
+                 Text="Listings (grower: yours | buyer: available now)"/>
+      <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedListing}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </Grid>
+</UserControl>
